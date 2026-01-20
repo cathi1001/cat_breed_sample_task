@@ -1,0 +1,60 @@
+general:
+  true: Yes
+  false: No
+
+bottom-navigation-bar-widget:
+  cats: Cats
+
+cat-list-view:
+  title: Cat overview
+  no-cats: No cats found
+
+cat-level:
+  veryLow: not at all
+  low: low
+  ratherLow: rather low
+  medium: medium
+  much: much
+  veryMuch: very much
+  unknown: unknown
+
+
+single-cat-view:
+  id: id
+  name: name
+  weight-imperial: weight in lb
+  weight-metric: weight in kg
+  breedGroup: breed group
+  vetstreetUrl: vetUrl
+  vcahospitalsUrl: hospitalsUrl
+  temperament: temperament
+  origin: origin
+  countryCode: country Code
+  countryCodes: country Codes
+  description: description
+  lifeSpan: life Span
+  indoor: indoor
+  lap: lap
+  altNames: alt Names
+  adaptability: adaptability
+  affectionLevel: affection Level
+  childFriendly: child Friendly
+  dogFriendly: dogFriendly
+  energyLevel: energyLevel
+  grooming: grooming
+  healthIssues: health Issues
+  intelligence: intelligence
+  sheddingLevel: shedding Level
+  socialNeeds: socialNeeds
+  strangerFriendly: stranger friendly
+  vocalisation: vocalisation
+  experimental: experimental
+  hairless: hairless
+  natural: natural
+  rare: rare
+  rex: rex
+  suppressedTail: suppressed tail
+  shortLegs: shortLegs
+  wikipediaUrl:  wikipedia Url
+  hypoallergenic: hypoallergenic
+  referenceImageId: reference ImageId

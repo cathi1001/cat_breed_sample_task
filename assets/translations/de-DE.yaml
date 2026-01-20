@@ -1,0 +1,61 @@
+general:
+  true: Ja
+  false: Nein
+
+bottom-navigation-bar-widget:
+  cats: Katzen
+
+cat-list-view:
+  title: Katzenübersicht
+  no-cats: keine Katzen gefunden
+
+cat-level:
+  veryLow: gar nicht
+  low: wenig
+  ratherLow: eher wenig
+  medium: mittel
+  much: viel
+  veryMuch: sehr viel
+  unknown: unbekannt
+
+
+single-cat-view:
+  id: id
+  name: name
+  weight-imperial: Gewicht in Pfund
+  weight-metric: Gewicht in Kilogramm
+  breedGroup: Rassengruppe
+  vetstreetUrl: Tierarzt url
+  vcahospitalsUrl: Krankenhaus url
+  temperament: Temprament
+  origin: Herkunft
+  countryCode: Landescode
+  countryCodes: Landescodes
+  description: Beschreibung
+  lifeSpan: Lebensdauer
+  indoor: Haltung
+  lap: Schoßhund
+  altNames: alternative Namen
+  adaptability: Anpassungsfähigkeit
+  affectionLevel: Zuneigung
+  childFriendly: Kinderfreundlich
+  dogFriendly: Hundefreundlich
+  energyLevel: Energie
+  grooming: Pflege
+  healthIssues: Gesundheit
+  intelligence: Intelligenz
+  sheddingLevel: Haarausfall
+  socialNeeds: Sozialverhalten
+  strangerFriendly: Fremdenfreundlich
+  vocalisation: Stimmausdruck
+  experimental: experimentell
+  hairless: haarlos
+  natural: natürlich
+  rare: selten
+  rex: Rassse
+  suppressedTail: unterdrückte Rute
+  shortLegs: kurze Beine
+  wikipediaUrl:  Wikipedia-URL
+  hypoallergenic: hypoallergen
+  referenceImageId: Referenzbild-ID
+
