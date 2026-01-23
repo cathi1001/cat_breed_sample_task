@@ -1,4 +1,5 @@
 import 'package:cat_breed/models/cat/cat_model.dart';
+import 'package:cat_breed/models/interfaces/cat_with_image_interface.dart';
 import 'package:cat_breed/models/route_definition.dart';
 import 'package:cat_breed/views/cat/cat_breed_list.dart';
 import 'package:cat_breed/views/cat/single_cat_view.dart';
@@ -25,7 +26,7 @@ class CoreRoutes {
       path: '/cats/cat-page',
       name: 'catDetails',
       builder: (context, state) {
-        final cat = state.extra as CatModel;
+        final cat = state.extra as CatWithImageInterface;
         final url = state.uri.queryParameters['url'] ?? '';
 
         return SingleCatView(cat: cat, url: url);

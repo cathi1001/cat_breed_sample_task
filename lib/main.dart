@@ -1,3 +1,4 @@
+import 'package:cat_breed/cubits/global_cubit_provider.dart';
 import 'package:cat_breed/utils/router_utils.dart';
 import 'package:cat_breed/utils/theme/theme.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -31,14 +32,16 @@ class MyApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return MaterialApp.router(
-      title: 'Cat Breeds',
-      theme: AppTheme.lightTheme,
-      themeMode: ThemeMode.light,
-      routerConfig: router,
-      localizationsDelegates: context.localizationDelegates,
-      supportedLocales: context.supportedLocales,
-      locale: context.locale,
+    return GlobalCubitProvider(
+      materialApp: MaterialApp.router(
+        title: 'Cat Breeds',
+        theme: AppTheme.lightTheme,
+        themeMode: ThemeMode.light,
+        routerConfig: router,
+        localizationsDelegates: context.localizationDelegates,
+        supportedLocales: context.supportedLocales,
+        locale: context.locale,
+      ),
     );
   }
 }

@@ -1,4 +1,4 @@
-import 'package:cat_breed/models/cat/cat_model.dart';
+import 'package:cat_breed/models/interfaces/cat_with_image_interface.dart';
 import 'package:cat_breed/utils/cat-util.dart';
 import 'package:cat_breed/utils/theme/constants.dart';
 import 'package:cat_breed/utils/theme/theme.dart';
@@ -7,16 +7,16 @@ import 'package:cat_breed/widgets/background_container.dart';
 import 'package:flutter/material.dart';
 
 class SingleCatView extends StatelessWidget {
-  final CatModel cat;
+  final CatWithImageInterface cat;
   final String? url;
 
   const SingleCatView({super.key, required this.cat, this.url});
 
   @override
   Widget build(BuildContext context) {
-    final catFields = getCatFieldList(cat);
+    final catFields = getCatFieldList(cat.catData!);
     return BaseView(
-      title: cat.name!,
+      title: cat.catData!.name!,
       automaticallyImplyLeading: true,
       showAppBar: true,
       body: BackgroundContainer(

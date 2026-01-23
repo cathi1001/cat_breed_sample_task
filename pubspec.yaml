@@ -14,6 +14,9 @@ dependencies:
   flutter:
     sdk: flutter
 
+  # State Management
+  flutter_bloc: ^9.0.0 # Flutter-specific BLoC implementation
+
   ##Data Fetching & Storage
   http: ^1.3.0 # Make HTTP requests
   json_annotation: ^4.9.0 # Serialize/deserialize JSON
@@ -21,6 +24,8 @@ dependencies:
   # Utilities & Helpers
   ## General Utilities
   go_router: ^15.1.3
+  logger: ^2.5.0 # Logging library
+  nested: ^1.0.0 # Dependency for nested widgets
 
   # UI & Presentation
   ## Widgets & Styling

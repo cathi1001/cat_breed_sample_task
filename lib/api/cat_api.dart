@@ -23,7 +23,7 @@ class CatApi {
     }
   }
 
-  Future<CatImageModel?> fetchCatImageById(String id) async {
+  Future<CatImageModel?> fetchCatImageById(String? id) async {
     final CatImageModel emptyCat = CatImageModel();
     final Uri uri = Uri.parse('$_baseUrl/images/$id');
     final response = await http.get(uri, headers: {'x-api-key': _apiKey!});
