@@ -25,8 +25,9 @@ single-cat-view:
   weight-imperial: Gewicht in Pfund
   weight-metric: Gewicht in Kilogramm
   breedGroup: Rassengruppe
-  vetstreetUrl: Tierarzt url
-  vcahospitalsUrl: Krankenhaus url
+  vetstreetUrl: Tiergesundheitsseite
+  vcahospitalsUrl: Tierkliniken
+  cfaUrl: Cat Fanciers’ Association (CFA)
   temperament: Temprament
   origin: Herkunft
   countryCode: Landescode

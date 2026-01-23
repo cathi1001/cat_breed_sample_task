@@ -2,6 +2,7 @@ import 'package:cat_breed/cubits/cat_cubit.dart';
 
 import 'package:cat_breed/models/interfaces/cat_with_image_interface.dart';
 import 'package:cat_breed/models/interfaces/cats_with_index_interface.dart';
+import 'package:cat_breed/utils/theme/constants.dart';
 import 'package:cat_breed/utils/theme/theme.dart';
 import 'package:cat_breed/views/base_view.dart';
 import 'package:cat_breed/widgets/background_container.dart';
@@ -29,15 +30,16 @@ class CatBreedList extends StatelessWidget {
 
             final catGroup = state.catsWithIndex ?? [];
 
+            return Padding(
+              padding: const EdgeInsets.all(mediumPadding),
+              child: ListView.builder(
+                itemCount: catGroup.length,
+                itemBuilder: (context, index) {
+                  final cat = catGroup[index];
 
-
-            return ListView.builder(
-              itemCount: catGroup.length,
-              itemBuilder: (context, index) {
-                final cat = catGroup[index];
-
-                return _buildCatGroup(cat, context);
-              },
+                  return _buildCatGroup(cat, context);
+                },
+              ),
             );
           },
         ),
@@ -77,6 +79,14 @@ class CatBreedList extends StatelessWidget {
         }
       },
       child: ListTile(
+        leading: SizedBox(
+          width: 50,
+          height: 50,
+          child: Image.network(
+            catWithImage.imageUrl!,
+            fit: BoxFit.cover,
+          ),
+        ),
         title: Text(
           '${catWithImage.catData?.name}',
           style: AppTheme.regularBoldStyle,

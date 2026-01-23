@@ -14,7 +14,20 @@ class SingleCatView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final catFields = getCatFieldList(cat.catData!);
+    final catFieldsGeneral = getCatFieldList(cat.catData!, 'general');
+    final catFieldsAppearance = getCatFieldList(cat.catData!, 'appearance');
+    final catFieldsOrigin = getCatFieldList(cat.catData!, 'origin');
+    final catFieldsBehavior = getCatFieldList(cat.catData!, 'behavior');
+    final catFieldsHealth = getCatFieldList(cat.catData!, 'health');
+    final catFieldsUrl = getCatFieldList(cat.catData!, 'url');
+    final categories = [
+      {'label': 'General', 'fields': catFieldsGeneral},
+      {'label': 'Appearance', 'fields': catFieldsAppearance},
+      {'label': 'Origin', 'fields': catFieldsOrigin},
+      {'label': 'Behavior', 'fields': catFieldsBehavior},
+      {'label': 'Health', 'fields': catFieldsHealth},
+      {'label': 'Links', 'fields': catFieldsUrl},
+    ];
     return BaseView(
       title: cat.catData!.name!,
       automaticallyImplyLeading: true,
@@ -25,20 +38,26 @@ class SingleCatView extends StatelessWidget {
           children: [
             buildImageView(url),
 
-            Padding(
-              padding: const EdgeInsets.all(largePadding),
-              child: Column(
-                children:
-                    catFields
-                        .map(
-                          (field) => buildTextRow(
-                            field['label'] as String,
-                            field['value'],
-                          ),
-                        )
-                        .toList(),
-              ),
-            ),
+            ...categories.map((category) {
+              final fields = category['fields']! as List<Map<String, dynamic>>;
+
+              return Padding(
+                padding: const EdgeInsets.all(mediumPadding),
+                child: ExpansionTile(
+                  title: Text(
+                    category['label']! as String,
+                    style: AppTheme.regularBoldStyle,
+
+                  ),
+                  children: fields.map((field) {
+                    return buildTextRow(
+                      field['label'] as String,
+                      field['value'],
+                    );
+                  }).toList(),
+                ),
+              );
+            }),
           ],
         ),
       ),
@@ -53,7 +72,7 @@ class SingleCatView extends StatelessWidget {
         children: [
           Flexible(
             child: Text(
-              label ,
+              '$label :',
               style: AppTheme.regularTextExtraBold,
               softWrap: true,
             ),

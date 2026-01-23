@@ -24,22 +24,29 @@ class CatCubit extends Cubit<CatCubitState> {
   Future<void> getIndexedCatBreedData() async {
     final Map<String, List<CatWithImageInterface>> groupedCats = {};
     try {
-      cats = await catApi.fetchCatBreeds();
-      for (final cat in cats) {
-        final imageUrl = await catApi.fetchCatImageById(cat.referenceImageId);
-        final catWithImage = CatWithImageInterface(cat, imageUrl.toString());
+      final cats = await catApi.fetchCatBreeds();
 
-        catsWithImageList.add(catWithImage);
-        final sectionLetter = catWithImage.catData!.name![0].toUpperCase();
-        groupedCats.putIfAbsent(sectionLetter, () => []);
-        groupedCats[sectionLetter]!.add(catWithImage);
+
+      final futures = cats.map((cat) async {
+        final catImageModel = await catApi.fetchCatImageById(cat.referenceImageId);
+        return CatWithImageInterface(cat, catImageModel!.url.toString());
+      });
+
+      final catsWithImageList = await Future.wait(futures);
+
+
+
+      for (final cat in catsWithImageList) {
+        final letter = cat.catData!.name![0].toUpperCase();
+        groupedCats.putIfAbsent(letter, () => []);
+        groupedCats[letter]!.add(cat);
       }
 
-      final sortedCats = groupedCats.keys.toList()..sort();
 
-      catsWithIndexList = List.generate(sortedCats.length, (index) {
-        final letter = sortedCats[index];
+      final sortedLetters = groupedCats.keys.toList()..sort();
 
+      final catsWithIndexList = List.generate(sortedLetters.length, (index) {
+        final letter = sortedLetters[index];
         return CatsWithIndexInterface(
           id: index,
           catSectionName: letter,
