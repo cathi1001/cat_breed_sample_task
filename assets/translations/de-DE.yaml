@@ -19,6 +19,9 @@ cat-level:
   veryMuch: sehr viel
   unknown: unbekannt
 
+cat-vote-view:
+  title: Katzenvoting
+
 
 single-cat-view:
   id: id

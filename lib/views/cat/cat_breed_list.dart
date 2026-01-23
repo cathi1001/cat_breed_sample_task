@@ -19,7 +19,6 @@ class CatBreedList extends StatelessWidget {
     return BaseView(
       title: 'cat-list-view.title'.tr(),
       automaticallyImplyLeading: false,
-      showAppBar: true,
       body: BackgroundContainer(
         backgroundColor: AppTheme.white,
         child: BlocBuilder<CatCubit, CatCubitState>(

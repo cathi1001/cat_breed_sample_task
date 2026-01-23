@@ -24,6 +24,11 @@ class AppTheme {
   );
   static const Color black = Color(0xff000000);
   static const Color black26 = Color(0x42000000);
+  static const Color purplePrimary = Color(0xff9747ff);
+  static const Color yellowPrimary = Color(0xffffcd29);
+  static const Color redPrimary = Color(0xffcc5b5b);
+  static const Color redSecondary = Color(0xffd59f9f);
+  static const Color transparent = Color(0x00000000);
 
   static const String defaultFontFamily = 'OpenReg';
 

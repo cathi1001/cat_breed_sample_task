@@ -34,7 +34,7 @@ class CoreRoutes {
       name: 'catVoting',
       builder: (context, state) {
 
-        return const CatVoting();
+        return  CatVoting();
       },
     ),
   ];

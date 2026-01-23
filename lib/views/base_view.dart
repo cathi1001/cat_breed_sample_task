@@ -20,7 +20,7 @@ class BaseView extends StatelessWidget {
     required this.title,
     required this.automaticallyImplyLeading,
      this.showBottomNavigationBar = true,
-    required this.showAppBar,
+     this.showAppBar = true,
     this.backgroundColor,
   });
 

@@ -1,5 +1,5 @@
 import 'package:cat_breed/models/interfaces/cat_with_image_interface.dart';
-import 'package:cat_breed/utils/cat-util.dart';
+import 'package:cat_breed/utils/cat_util.dart';
 import 'package:cat_breed/utils/theme/constants.dart';
 import 'package:cat_breed/utils/theme/theme.dart';
 import 'package:cat_breed/views/base_view.dart';
