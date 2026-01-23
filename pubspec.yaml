@@ -26,11 +26,13 @@ dependencies:
   go_router: ^15.1.3
   logger: ^2.5.0 # Logging library
   nested: ^1.0.0 # Dependency for nested widgets
+  url_launcher: ^6.1.10
 
   # UI & Presentation
   ## Widgets & Styling
   easy_localization: ^3.0.7+1 # Internationalization and localization
   easy_localization_loader: ^2.0.2 # Load translations from assets
+  font_awesome_flutter: ^10.8.0 # FontAwesome icons
 
   # Environment Configuration
   flutter_dotenv: ^5.2.1  # Environment variable loading

@@ -4,7 +4,9 @@ import 'package:cat_breed/utils/theme/constants.dart';
 import 'package:cat_breed/utils/theme/theme.dart';
 import 'package:cat_breed/views/base_view.dart';
 import 'package:cat_breed/widgets/background_container.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class SingleCatView extends StatelessWidget {
   final CatWithImageInterface cat;
@@ -26,17 +28,17 @@ class SingleCatView extends StatelessWidget {
       {'label': 'Origin', 'fields': catFieldsOrigin},
       {'label': 'Behavior', 'fields': catFieldsBehavior},
       {'label': 'Health', 'fields': catFieldsHealth},
-      {'label': 'Links', 'fields': catFieldsUrl},
     ];
     return BaseView(
       title: cat.catData!.name!,
       automaticallyImplyLeading: true,
+      showBottomNavigationBar: false,
       showAppBar: true,
       body: BackgroundContainer(
         backgroundColor: AppTheme.white,
         child: ListView(
           children: [
-            buildImageView(url),
+            _buildImageView(url),
 
             ...categories.map((category) {
               final fields = category['fields']! as List<Map<String, dynamic>>;
@@ -47,28 +49,44 @@ class SingleCatView extends StatelessWidget {
                   title: Text(
                     category['label']! as String,
                     style: AppTheme.regularBoldStyle,
-
                   ),
-                  children: fields.map((field) {
-                    return buildTextRow(
-                      field['label'] as String,
-                      field['value'],
-                    );
-                  }).toList(),
+                  children:
+                      fields.map((field) {
+                        return _buildTextRow(
+                          field['label'] as String,
+                          field['value'],
+                        );
+                      }).toList(),
                 ),
               );
             }),
+
+            Padding(
+              padding: const EdgeInsets.all(mediumPadding),
+              child: ExpansionTile(
+                title: const Text('Links', style: AppTheme.regularBoldStyle),
+                children:
+                    catFieldsUrl.map((field) {
+                      return _buildTextRow(
+                        field['label'] as String,
+                        field['value'],
+                        isUrl: true,
+                      );
+                    }).toList(),
+              ),
+            ),
           ],
         ),
       ),
     );
   }
 
-  Widget buildTextRow(String label, String? value) {
+  Widget _buildTextRow(String label, String? value, {bool isUrl = false}) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: mediumPadding),
+      padding: const EdgeInsets.symmetric(vertical: largePadding),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Flexible(
             child: Text(
@@ -80,20 +98,42 @@ class SingleCatView extends StatelessWidget {
           sizedBoxWidth8,
           Flexible(
             flex: 2,
-            child: Text(
-              value ?? '-',
-              style: AppTheme.regularTextStyle.copyWith(
-                fontWeight: FontWeight.w400,
-              ),
-              softWrap: true,
-            ),
+            child:
+                isUrl
+                    ? RichText(
+                      text: TextSpan(
+                        text: value,
+                        style: AppTheme.regularTextStyle.copyWith(
+                          color: Colors.blue,
+                          decoration: TextDecoration.underline,
+                        ),
+                        recognizer:
+                            TapGestureRecognizer()
+                              ..onTap = () async {
+                                final uri = Uri.parse(value!);
+                                if (await canLaunchUrl(uri)) {
+                                  await launchUrl(
+                                    uri,
+                                    mode: LaunchMode.externalApplication,
+                                  );
+                                }
+                              },
+                      ),
+                    )
+                    : Text(
+                      value ?? '-',
+                      style: AppTheme.regularTextStyle.copyWith(
+                        fontWeight: FontWeight.w400,
+                      ),
+                      softWrap: true,
+                    ),
           ),
         ],
       ),
     );
   }
 
-  Widget buildImageView(String? url) {
+  Widget _buildImageView(String? url) {
     if (url != '' && url != null) {
       return Image.network(url, width: 250, height: 250, fit: BoxFit.cover);
     } else {

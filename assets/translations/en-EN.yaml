@@ -4,6 +4,7 @@ general:
 
 bottom-navigation-bar-widget:
   cats: Cats
+  vote: Vote
 
 cat-list-view:
   title: Cat overview

@@ -1,3 +1,4 @@
+import 'package:cat_breed/utils/navigation/navigation_bar_util.dart';
 import 'package:cat_breed/utils/theme/constants.dart';
 import 'package:cat_breed/utils/theme/theme.dart';
 import 'package:flutter/material.dart';
@@ -7,16 +8,18 @@ class BaseView extends StatelessWidget {
   final Widget body;
   final String title;
   final bool automaticallyImplyLeading;
-
+  final NavigationBarUtils navigationBarUtils = NavigationBarUtils();
+  final int currentIndex = currentBottomNavigationIndex;
+  final bool showBottomNavigationBar;
   final bool showAppBar;
   final Color? backgroundColor;
 
-  const BaseView({
+   BaseView({
     super.key,
     required this.body,
     required this.title,
     required this.automaticallyImplyLeading,
-
+     this.showBottomNavigationBar = true,
     required this.showAppBar,
     this.backgroundColor,
   });
@@ -32,6 +35,11 @@ class BaseView extends StatelessWidget {
                 automaticallyImplyLeading: automaticallyImplyLeading,
               )
               : null,
+      bottomNavigationBar: showBottomNavigationBar
+          ? navigationBarUtils.buildBottomNavigation(
+        context: context,
+      )
+          : null,
       body: Container(
         decoration: BoxDecoration(
           color: backgroundColor ?? AppTheme.greyBackground,

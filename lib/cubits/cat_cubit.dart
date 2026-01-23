@@ -26,7 +26,7 @@ class CatCubit extends Cubit<CatCubitState> {
     try {
       final cats = await catApi.fetchCatBreeds();
 
-
+      /// load image for cat
       final futures = cats.map((cat) async {
         final catImageModel = await catApi.fetchCatImageById(cat.referenceImageId);
         return CatWithImageInterface(cat, catImageModel!.url.toString());
