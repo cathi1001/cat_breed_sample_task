@@ -9,7 +9,7 @@ import 'package:http/http.dart' as http;
 
 class CatApi {
   static final _baseUrl = dotenv.env['CAT_URL'];
-  static final _apiKey = dotenv.env['API_KEY']; // optional
+  static final _apiKey = dotenv.env['API_KEY'];
 
   Future<List<CatModel>> fetchCatBreeds() async {
     final List<CatModel> emptyCatList = [];
@@ -54,13 +54,11 @@ class CatApi {
     final response = await http.post(
       uri,
       headers: {'x-api-key': _apiKey!},
-      body: catVoteModel,
+      body: jsonEncode(catVoteModel.toJson()),
     );
 
-    if (response.statusCode == 200) {
-      log.e('voting successfully ');
-    } else {
-      log.e('voting failed ${response.statusCode} ');
+    if (response.statusCode != 201 && response.statusCode != 200) {
+      log.e('Voting failed: ${response.body}');
     }
   }
 }
