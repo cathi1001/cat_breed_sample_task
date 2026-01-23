@@ -33,7 +33,6 @@ class SingleCatView extends StatelessWidget {
       title: cat.catData!.name!,
       automaticallyImplyLeading: true,
       showBottomNavigationBar: false,
-      showAppBar: true,
       body: BackgroundContainer(
         backgroundColor: AppTheme.white,
         child: ListView(

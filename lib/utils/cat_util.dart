@@ -167,5 +167,3 @@ List<Map<String, String?>> getCatFieldList(CatModel cat, String keyword) {
       return [];
   }
 }
-
-

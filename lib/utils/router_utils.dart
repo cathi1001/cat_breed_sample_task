@@ -15,9 +15,7 @@ class RouterUtils {
           return noTransitionBuilder(state, '', child);
         },
         navigatorKey: shellNavigatorKey,
-        routes: [
-          CoreRoutes.catRouterBranch
-        ],
+        routes: [CoreRoutes.catRouterBranch],
       ),
     ],
     redirect: (BuildContext context, GoRouterState state) async {

@@ -1,12 +1,11 @@
 import 'dart:convert';
 
 import 'package:cat_breed/models/cat/cat_image_model.dart';
+import 'package:cat_breed/models/cat/cat_model.dart';
 import 'package:cat_breed/models/cat/cat_vote_model.dart';
+import 'package:cat_breed/services/log_service.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:http/http.dart' as http;
-import 'package:cat_breed/services/log_service.dart';
-
-import '../models/cat/cat_model.dart';
 
 class CatApi {
   static final _baseUrl = dotenv.env['CAT_URL'];
@@ -43,7 +42,6 @@ class CatApi {
     final Uri uri = Uri.parse('$_baseUrl/images/search?limit=10');
     final response = await http.get(uri, headers: {'x-api-key': _apiKey!});
     if (response.statusCode == 200) {
-
       final data = jsonDecode(response.body);
       return CatImageModel.listFromJson(data);
     } else {

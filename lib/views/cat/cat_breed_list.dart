@@ -81,10 +81,7 @@ class CatBreedList extends StatelessWidget {
         leading: SizedBox(
           width: 50,
           height: 50,
-          child: Image.network(
-            catWithImage.imageUrl!,
-            fit: BoxFit.cover,
-          ),
+          child: Image.network(catWithImage.imageUrl!, fit: BoxFit.cover),
         ),
         title: Text(
           '${catWithImage.catData?.name}',

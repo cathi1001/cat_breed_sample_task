@@ -28,20 +28,19 @@ class CatCubit extends Cubit<CatCubitState> {
 
       /// load image for cat
       final futures = cats.map((cat) async {
-        final catImageModel = await catApi.fetchCatImageById(cat.referenceImageId);
+        final catImageModel = await catApi.fetchCatImageById(
+          cat.referenceImageId,
+        );
         return CatWithImageInterface(cat, catImageModel!.url.toString());
       });
 
       final catsWithImageList = await Future.wait(futures);
-
-
 
       for (final cat in catsWithImageList) {
         final letter = cat.catData!.name![0].toUpperCase();
         groupedCats.putIfAbsent(letter, () => []);
         groupedCats[letter]!.add(cat);
       }
-
 
       final sortedLetters = groupedCats.keys.toList()..sort();
 
@@ -53,7 +52,6 @@ class CatCubit extends Cubit<CatCubitState> {
           cats: groupedCats[letter],
         );
       });
-
 
       emit(
         state.copyWith(
@@ -68,9 +66,7 @@ class CatCubit extends Cubit<CatCubitState> {
     }
   }
 
-  void filterCats(String query) {
-
-  }
+  void filterCats(String query) {}
 }
 
 class CatCubitState {

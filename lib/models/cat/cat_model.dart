@@ -130,9 +130,8 @@ class CatModel {
       for (final row in json) {
         final value = CatModel.fromJson(row);
         result.add(value);
-            }
+      }
     }
     return result.toList(growable: growable);
   }
-
 }

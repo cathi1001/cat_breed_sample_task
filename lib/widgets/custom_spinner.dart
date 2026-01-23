@@ -2,11 +2,9 @@ import 'dart:math' as math;
 import 'package:cat_breed/utils/theme/theme.dart';
 import 'package:flutter/material.dart';
 
-
 class CustomSpinner extends StatefulWidget {
   final Color spinnerColor;
-  const CustomSpinner(
-      {super.key, this.spinnerColor = AppTheme.blackRM});
+  const CustomSpinner({super.key, this.spinnerColor = AppTheme.blackRM});
 
   @override
   State<CustomSpinner> createState() => _CustomSpinnerState();

@@ -14,13 +14,13 @@ class BaseView extends StatelessWidget {
   final bool showAppBar;
   final Color? backgroundColor;
 
-   BaseView({
+  BaseView({
     super.key,
     required this.body,
     required this.title,
     required this.automaticallyImplyLeading,
-     this.showBottomNavigationBar = true,
-     this.showAppBar = true,
+    this.showBottomNavigationBar = true,
+    this.showAppBar = true,
     this.backgroundColor,
   });
 
@@ -35,11 +35,10 @@ class BaseView extends StatelessWidget {
                 automaticallyImplyLeading: automaticallyImplyLeading,
               )
               : null,
-      bottomNavigationBar: showBottomNavigationBar
-          ? navigationBarUtils.buildBottomNavigation(
-        context: context,
-      )
-          : null,
+      bottomNavigationBar:
+          showBottomNavigationBar
+              ? navigationBarUtils.buildBottomNavigation(context: context)
+              : null,
       body: Container(
         decoration: BoxDecoration(
           color: backgroundColor ?? AppTheme.greyBackground,

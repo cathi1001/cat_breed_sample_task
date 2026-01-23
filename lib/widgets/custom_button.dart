@@ -28,16 +28,17 @@ class CustomImageButton extends StatelessWidget {
   ///   textColor: Colors.white,
   /// )
   /// ```
-  const CustomImageButton(
-      {super.key,
-        required this.onPressed,
-        required this.buttonIcon,
-        required this.buttonColor,
-        this.setBorder = false,
-        this.borderRadius = 18,
-        this.paddingHorizontal = 2,
-        this.paddingVertical = 8,
-        this.broderColor = AppTheme.transparent});
+  const CustomImageButton({
+    super.key,
+    required this.onPressed,
+    required this.buttonIcon,
+    required this.buttonColor,
+    this.setBorder = false,
+    this.borderRadius = 18,
+    this.paddingHorizontal = 2,
+    this.paddingVertical = 8,
+    this.broderColor = AppTheme.transparent,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -46,19 +47,16 @@ class CustomImageButton extends StatelessWidget {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         padding: EdgeInsets.symmetric(
-            vertical: paddingVertical, horizontal: paddingHorizontal),
+          vertical: paddingVertical,
+          horizontal: paddingHorizontal,
+        ),
         alignment: Alignment.center,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(borderRadius),
           color: buttonColor,
-          border: setBorder
-              ? Border.all(
-            color: broderColor,
-            width: 2,
-          )
-              : null,
+          border: setBorder ? Border.all(color: broderColor, width: 2) : null,
         ),
-        child: buttonIcon
+        child: buttonIcon,
       ),
     );
   }

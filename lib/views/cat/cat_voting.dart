@@ -31,7 +31,12 @@ class CatVoting extends StatelessWidget {
                 return Container(
                   child: Column(
                     children: [
-                      Image.network(catImage.url!, width: 150, height:150,fit: BoxFit.cover),
+                      Image.network(
+                        catImage.url!,
+                        width: 150,
+                        height: 150,
+                        fit: BoxFit.cover,
+                      ),
                       Center(
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,

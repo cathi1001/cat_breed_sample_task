@@ -33,8 +33,7 @@ class CoreRoutes {
       path: '/cats/voting',
       name: 'catVoting',
       builder: (context, state) {
-
-        return  CatVoting();
+        return CatVoting();
       },
     ),
   ];
@@ -43,18 +42,16 @@ class CoreRoutes {
     path: '/cat',
     name: '/cat',
     parentNavigatorKey: shellNavigatorKey,
-    pageBuilder: (context, state) => CustomTransitionPage(
-      key: state.pageKey,
-      child: SingleCatView(
-        cat: CatWithImageInterface(CatModel(id: ''), 'imageUrl')
-      ),
-      transitionsBuilder: (context, animation, secondaryAnimation, child) {
-        return FadeTransition(
-          opacity: animation,
-          child: child,
-        );
-      },
-    ),
+    pageBuilder:
+        (context, state) => CustomTransitionPage(
+          key: state.pageKey,
+          child: SingleCatView(
+            cat: CatWithImageInterface(CatModel(id: ''), 'imageUrl'),
+          ),
+          transitionsBuilder: (context, animation, secondaryAnimation, child) {
+            return FadeTransition(opacity: animation, child: child);
+          },
+        ),
     routes: [...CatRoutes.routes],
   );
 }
