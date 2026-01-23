@@ -6,6 +6,7 @@ class CatRoutes {
   static final routes = [
     GoRoute(
       path: 'cat/cat-page/details',
+      name: 'catDetails',
       builder: (context, state) {
         final cat = state.extra! as CatWithImageInterface;
         final url = state.uri.queryParameters['url'] ?? '';

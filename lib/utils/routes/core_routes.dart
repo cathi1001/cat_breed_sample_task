@@ -30,17 +30,6 @@ class CoreRoutes {
       },
     ),
     GoRoute(
-      path: '/cats/cat-page',
-      name: 'catDetails',
-      builder: (context, state) {
-        final cat = state.extra as CatWithImageInterface;
-        final url = state.uri.queryParameters['url'] ?? '';
-
-        return SingleCatView(cat: cat, url: url);
-      },
-    ),
-
-    GoRoute(
       path: '/cats/voting',
       name: 'catVoting',
       builder: (context, state) {
