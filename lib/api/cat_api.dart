@@ -23,7 +23,7 @@ class CatApi {
     }
   }
 
-  Future<CatImageModel?> fetchCatImageById(String id) async {
+  Future<CatImageModel?> fetchCatImageById(String? id) async {
     final CatImageModel emptyCat = CatImageModel();
     final Uri uri = Uri.parse('$_baseUrl/images/$id');
     final response = await http.get(uri, headers: {'x-api-key': _apiKey!});
@@ -31,6 +31,19 @@ class CatApi {
     if (response.statusCode == 200) {
       final data = jsonDecode(response.body);
       return CatImageModel.fromJson(data);
+    } else {
+      return emptyCat;
+    }
+  }
+
+  Future<List<CatImageModel?>> fetchRandomCatImages() async {
+    final List<CatImageModel?> emptyCat = [];
+    final Uri uri = Uri.parse('$_baseUrl/images/search?limit=10');
+    final response = await http.get(uri, headers: {'x-api-key': _apiKey!});
+
+    if (response.statusCode == 200) {
+      final data = jsonDecode(response.body);
+      return CatImageModel.listFromJson(data);
     } else {
       return emptyCat;
     }

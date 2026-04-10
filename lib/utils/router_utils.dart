@@ -16,10 +16,7 @@ class RouterUtils {
         },
         navigatorKey: shellNavigatorKey,
         routes: [
-          GoRoute(
-            path: '/dummy',
-            builder: (context, state) => const SizedBox.shrink(),
-          ),
+          CoreRoutes.catRouterBranch
         ],
       ),
     ],
