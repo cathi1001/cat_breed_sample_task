@@ -27,6 +27,7 @@ dependencies:
   logger: ^2.5.0 # Logging library
   nested: ^1.0.0 # Dependency for nested widgets
   url_launcher: ^6.1.10
+  flutter_local_notifications: ^21.0.0
 
   # UI & Presentation
   ## Widgets & Styling
